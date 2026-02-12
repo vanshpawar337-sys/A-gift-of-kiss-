@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiss Day 💋</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#1a0f16,#2b0f1d,#3a1024);
+  color:#f8e8ef;
+  overflow-x:hidden;
+  transition:background 0.6s ease;
+}
+
+.page{
+  min-height:100vh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:50px 20px;
+}
+
+.page.active{
+  display:flex;
+}
+
+h1{
+  font-size:1.8rem;
+  margin-bottom:14px;
+}
+
+.subtitle{
+  font-size:0.9rem;
+  margin-bottom:22px;
+  padding:0 10px;
+  color:#e6cbd6;
+}
+
+button{
+  padding:13px 26px;
+  border:none;
+  border-radius:28px;
+  background:linear-gradient(135deg,#ff4f8b,#ff2e6d);
+  color:white;
+  font-size:0.9rem;
+  cursor:pointer;
+  margin-top:18px;
+  box-shadow:0 4px 15px rgba(255,50,120,0.3);
+}
+
+button:active{
+  transform:scale(0.97);
+}
+
+.kiss-gif{
+  width:200px;
+  max-width:80%;
+  border-radius:16px;
+  margin-bottom:22px;
+  opacity:0;
+  transition:opacity 0.8s ease;
+}
+
+.kiss-gif.show{
+  opacity:1;
+}
+
+.fade-in{
+  animation:fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@media(min-width:768px){
+  h1{font-size:2.6rem}
+  .kiss-gif{width:300px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Kiss Day 💋</h1>
+  <div class="subtitle">Close your eyes for a second…</div>
+  <img src="kiss-blink.gif" class="kiss-gif show">
+  <button onclick="goToTease()">Okay 😌</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1 class="fade-in">You trust me that easily?</h1>
+  <div class="subtitle fade-in" style="animation-delay:0.3s;">
+    Maybe come a little closer…
+  </div>
+  <button onclick="goToFinal()">Fine… 💕</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1 class="fade-in">Happy Kiss Day 💋</h1>
+  <img src="kiss-final.gif" class="kiss-gif" id="finalGif">
+  <div class="subtitle fade-in" style="margin-top:18px; animation-delay:0.5s;">
+    Some moments don’t need words.
+  </div>
+</div>
+
+<audio id="bgMusic" src="kiss-song.mp3" loop></audio>
+
+<script>
+const music = document.getElementById('bgMusic');
+let volumeLevel = 0;
+
+function fadeTo(target){
+  const step = 0.03;
+  const interval = setInterval(()=>{
+    if(volumeLevel < target){
+      volumeLevel += step;
+      music.volume = Math.min(volumeLevel, target);
+    } else {
+      clearInterval(interval);
+    }
+  },180);
+}
+
+function goToTease(){
+  document.getElementById('page1').classList.remove('active');
+  document.getElementById('page2').classList.add('active');
+
+  music.volume = 0;
+  music.play();
+  fadeTo(0.4);
+}
+
+function goToFinal(){
+  document.getElementById('page2').classList.remove('active');
+  document.getElementById('page3').classList.add('active');
+
+  fadeTo(0.6);
+
+  setTimeout(()=>{
+    document.getElementById('finalGif').classList.add('show');
+  },400);
+}
+</script>
+
+</body>
+</html>
